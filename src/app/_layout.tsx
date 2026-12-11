@@ -17,6 +17,7 @@ import { ProvedorConta } from '@/estado/conta';
 import { ProvedorConversas } from '@/estado/conversas';
 import { ProvedorFigital } from '@/estado/figital';
 import { ProvedorPagamento } from '@/estado/pagamento';
+import { ProvedorPresentes } from '@/estado/presentes';
 import { cores, fontes } from '@/lib/tema';
 
 // Link do WhatsApp, QR ou aviso que abre o app fechado direto numa tela: o Início (abas) fica por baixo, com voltar.
@@ -69,45 +70,47 @@ export default function Raiz() {
       <ThemeProvider value={tema}>
         <ProvedorConta>
           <ProvedorPagamento>
-            <ProvedorFigital>
-              <ProvedorBoasVindas>
-                <ProvedorCarrinho>
-                  <ProvedorConversas>
-                    <ProvedorCofrinho>
-                      <View style={{ flex: 1 }}>
-                        {/* Texto escuro na barra de status; o Início (topo vermelho), o leitor e o pedido recebido trocam para claro. */}
-                        <StatusBar style="dark" />
-                        {/* Cada tela tem a própria barreira de erro: um erro numa tela não troca o app inteiro. */}
-                        <Stack
-                          unstable_screenErrorBoundary={ErrorBoundary}
-                          screenOptions={{
-                            title: '',
-                            headerTintColor: cores.texto,
-                            headerTitleStyle: { fontFamily: fontes.titulo, fontSize: 18 },
-                            headerBackButtonDisplayMode: 'minimal',
-                            headerShadowVisible: false,
-                            headerStyle: { backgroundColor: cores.fundo },
-                            contentStyle: { backgroundColor: cores.fundo },
-                          }}>
-                          <Stack.Screen name="(abas)" options={{ headerShown: false }} />
-                          <Stack.Screen name="leitor" options={{ presentation: 'fullScreenModal', headerShown: false }} />
-                          <Stack.Screen name="checkout" options={{ title: 'Finalizar compra' }} />
-                          <Stack.Screen name="pedido-recebido" options={{ headerShown: false, gestureEnabled: false }} />
-                          <Stack.Screen name="[segmento]/p" options={{ title: '' }} />
-                          <Stack.Screen name="cofrinho/index" options={{ title: 'Cofrinho Contente' }} />
-                          <Stack.Screen name="cofrinho/novo" options={{ title: 'Novo cofrinho' }} />
-                          <Stack.Screen name="cofrinho/termos" options={{ title: 'Regulamento do cofrinho' }} />
-                          <Stack.Screen name="cofrinho/[id]/depositar" options={{ title: 'Guardar' }} />
-                          <Stack.Screen name="cofrinho/[id]/trocar" options={{ title: 'Trocar produto' }} />
-                          <Stack.Screen name="cofrinho/[id]/sobra" options={{ title: 'Destino da sobra' }} />
-                        </Stack>
-                        <BotaoFigital />
-                      </View>
-                    </ProvedorCofrinho>
-                  </ProvedorConversas>
-                </ProvedorCarrinho>
-              </ProvedorBoasVindas>
-            </ProvedorFigital>
+            <ProvedorPresentes>
+              <ProvedorFigital>
+                <ProvedorBoasVindas>
+                  <ProvedorCarrinho>
+                    <ProvedorConversas>
+                      <ProvedorCofrinho>
+                        <View style={{ flex: 1 }}>
+                          {/* Texto escuro na barra de status; o Início (topo vermelho), o leitor e o pedido recebido trocam para claro. */}
+                          <StatusBar style="dark" />
+                          {/* Cada tela tem a própria barreira de erro: um erro numa tela não troca o app inteiro. */}
+                          <Stack
+                            unstable_screenErrorBoundary={ErrorBoundary}
+                            screenOptions={{
+                              title: '',
+                              headerTintColor: cores.texto,
+                              headerTitleStyle: { fontFamily: fontes.titulo, fontSize: 18 },
+                              headerBackButtonDisplayMode: 'minimal',
+                              headerShadowVisible: false,
+                              headerStyle: { backgroundColor: cores.fundo },
+                              contentStyle: { backgroundColor: cores.fundo },
+                            }}>
+                            <Stack.Screen name="(abas)" options={{ headerShown: false }} />
+                            <Stack.Screen name="leitor" options={{ presentation: 'fullScreenModal', headerShown: false }} />
+                            <Stack.Screen name="checkout" options={{ title: 'Finalizar compra' }} />
+                            <Stack.Screen name="pedido-recebido" options={{ headerShown: false, gestureEnabled: false }} />
+                            <Stack.Screen name="[segmento]/p" options={{ title: '' }} />
+                            <Stack.Screen name="cofrinho/index" options={{ title: 'Cofrinho Contente' }} />
+                            <Stack.Screen name="cofrinho/novo" options={{ title: 'Novo cofrinho' }} />
+                            <Stack.Screen name="cofrinho/termos" options={{ title: 'Regulamento do cofrinho' }} />
+                            <Stack.Screen name="cofrinho/[id]/depositar" options={{ title: 'Guardar' }} />
+                            <Stack.Screen name="cofrinho/[id]/trocar" options={{ title: 'Trocar produto' }} />
+                            <Stack.Screen name="cofrinho/[id]/sobra" options={{ title: 'Destino da sobra' }} />
+                          </Stack>
+                          <BotaoFigital />
+                        </View>
+                      </ProvedorCofrinho>
+                    </ProvedorConversas>
+                  </ProvedorCarrinho>
+                </ProvedorBoasVindas>
+              </ProvedorFigital>
+            </ProvedorPresentes>
           </ProvedorPagamento>
         </ProvedorConta>
       </ThemeProvider>

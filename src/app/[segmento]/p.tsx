@@ -17,6 +17,7 @@ import { FreteCep } from '@/componentes/frete-cep';
 import { Galeria } from '@/componentes/galeria';
 import { Prateleira } from '@/componentes/prateleira';
 import { Preco } from '@/componentes/preco';
+import { ConviteIndicacao } from '@/componentes/presentes';
 import { Selo } from '@/componentes/selo';
 import { TelaConjunto } from '@/componentes/tela-conjunto';
 import { Texto } from '@/componentes/texto';
@@ -175,6 +176,7 @@ export default function PaginaProduto() {
           ) : null}
           <ChamadaCofrinho slug={p.slug} preco={p.preco} descontoPix={p.descontoPix} estoque={p.estoque} sujeitoConfirmacao={p.sujeitoConfirmacao} soConjunto={soConjunto} liberado={p.cofrinho === true} />
           {soConjunto ? null : <FreteCep valor={p.preco} />}
+          {soConjunto ? null : <ConviteIndicacao slug={p.slug} />}
           <AbasProduto produto={p} />
         </View>
         <Prateleira titulo="Combina com" produtos={combinaCom} />

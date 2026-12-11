@@ -15,9 +15,11 @@ import { Carregando, Erro } from '@/componentes/estado-tela';
 import { Imagem } from '@/componentes/imagem';
 import { MenuDaLoja } from '@/componentes/menu-da-loja';
 import { Prateleira } from '@/componentes/prateleira';
+import { AnuncioCalendario } from '@/componentes/presentes';
 import { StoriesAmbientes } from '@/componentes/stories-ambientes';
 import { Texto } from '@/componentes/texto';
 import { useDefinirRegraPagamento } from '@/estado/pagamento';
+import { useDefinirPresentes } from '@/estado/presentes';
 import { api, SITE_URL } from '@/lib/api';
 import { rotaCategoria, rotaDepartamento, rotaInterna } from '@/lib/rotas';
 import { cores, raio } from '@/lib/tema';
@@ -75,6 +77,8 @@ export default function Inicio() {
   useEffect(() => {
     definirRegra(pagamento);
   }, [definirRegra, pagamento]);
+  // Barra de presentes, indique e ganhe e calendário de Natal (contrato 41).
+  useDefinirPresentes(dados);
 
   // Topo vermelho: hora e bateria em branco só enquanto o início está na tela. Declarativa, para ficar por cima da
   // "dark" da raiz na pilha de StatusBar (setStatusBarStyle avulso era desfeito por ela).
@@ -119,6 +123,8 @@ export default function Inicio() {
               ]}
             </Carrossel>
           </View>
+
+          <AnuncioCalendario />
 
           <StoriesAmbientes grupos={ambientes.dados?.stories ?? []} />
 
