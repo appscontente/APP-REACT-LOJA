@@ -9,6 +9,7 @@ import { CashbackDoItem, CashbackDoPedido } from '@/componentes/cashback';
 import { Cupom } from '@/componentes/cupom';
 import { Aviso } from '@/componentes/estado-tela';
 import { ItemCarrinho } from '@/componentes/item-carrinho';
+import { BarraPresentes } from '@/componentes/presentes';
 import { Resumo } from '@/componentes/resumo';
 import { Texto } from '@/componentes/texto';
 import { textoMudanca, totais, useCarrinho, type MudancaCarrinho } from '@/estado/carrinho';
@@ -156,6 +157,7 @@ export default function Carrinho() {
             <View style={estilos.caixa}>
               <Resumo linhas={linhas} total={totalProdutos} rodape={rodape} />
               <CashbackDoPedido previa={previaCashback} ate />
+              <BarraPresentes totalProdutos={totalProdutos} />
               {temIndisponivel ? (
                 <Texto variante="pequeno" cor={cores.marca} style={{ textAlign: 'center' }}>
                   Tire do carrinho os itens indisponíveis para continuar.

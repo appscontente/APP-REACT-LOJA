@@ -1,6 +1,8 @@
 // Tipos que o app recebe do site (/api/app/*, loja/src/lib/app-api.ts). Espelham loja/src/lib/tipos.ts e o contrato da
 // API (docs/CONTRATO-API.md); quando o backend completo existir, os formatos continuam os mesmos.
 
+import type { CalendarioApp, Presentes } from './presentes';
+
 export type Categoria = { slug: string; nome: string };
 export type Departamento = { slug: string; nome: string; descricao?: string; categorias: Categoria[]; ilustracao?: string };
 
@@ -70,6 +72,9 @@ export type Inicio = {
   achados: CardProduto[];
   vitrines: { slug: string; nome: string; produtos: CardProduto[] }[];
   pagamento: Pagamento;
+  /** Contrato 41 (site novo; ausentes num site antigo). */
+  presentes?: Presentes;
+  calendario?: CalendarioApp | null;
 };
 
 export type ResultadoBusca = { termo?: string; produtos: CardProduto[]; corrigido?: string; redirecionar?: string };
